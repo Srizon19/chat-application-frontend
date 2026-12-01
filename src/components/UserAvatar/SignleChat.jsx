@@ -17,14 +17,15 @@ import axios from 'axios';
 import ScrollableChat from '../ScrollableChat';
 import io from 'socket.io-client'
 
-const ENDPOINT = "http://localhost:5000";
+const ENDPOINT = import.meta.env.SERVER_URL;
 var socket, selectedChatCompare;
 
 const SingleChat = ({ fetchAgain, setFetchAgain }) => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
   const [newMessage, setNewMessage] = useState('');
-  const [socketConnected, setSocketConnected] = useState(false)
+  const [socketConnected, setSocketConnected] = useState(false);
+  
 
   const { user, selectedChat, setSelectedChat } = ChatState();
   const toast = useToast();
@@ -91,6 +92,7 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
           isClosable: true,
           position: 'bottom',
         });
+        console.error("Error sending message:", error);
       }
     }
   };
@@ -125,6 +127,8 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
         isClosable: true,
         position: 'bottom',
       });
+
+      console.error("Error fetching messages:", error);
     }
   };
 
