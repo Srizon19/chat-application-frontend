@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/backend/:path*", "destination": "https://chat-application-backend-wj7s.onrender.com/:path*" }
+  ]
+}
