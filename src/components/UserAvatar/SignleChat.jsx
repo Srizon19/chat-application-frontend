@@ -18,7 +18,8 @@ import ScrollableChat from '../ScrollableChat';
 import io from 'socket.io-client'
 
 
-const ENDPOINT = import.meta.env.VITE_API_URL;
+const ENDPOINT = import.meta.env.VITE_SOCKET_URL;
+console.log("ENDPOINT:", ENDPOINT); // Log the endpoint to verify it's being read correctly
 var socket, selectedChatCompare;
 
 const SingleChat = ({ fetchAgain, setFetchAgain }) => {
@@ -26,6 +27,7 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
   const [loading, setLoading] = useState(false);
   const [newMessage, setNewMessage] = useState('');
   const [socketConnected, setSocketConnected] = useState(false);
+  console.log("socketConnected:", socketConnected); // Log the socket connection status
 
 
   const { user, selectedChat, setSelectedChat } = ChatState();
@@ -33,6 +35,7 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
 
 
   useEffect(()=>{
+    console.log("Initializing socket connection to:", ENDPOINT);
     socket = io(ENDPOINT);
     socket.emit("setup", user);
 

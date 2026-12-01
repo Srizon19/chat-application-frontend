@@ -7,7 +7,7 @@ import { useState } from "react"
 
 const ChatPage = () => {
 
-  const {user,selectedChat} = ChatState();
+  const {user} = ChatState();
   const [fetchAgain, setFetchAgain] = useState();
     
   return (
