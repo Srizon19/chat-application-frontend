@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/backend': {
-          target: env.SERVER_URL,
+          target: env.VITE_API_URL,
           changeOrigin: true,
           rewrite: path => path.replace(/^\/backend/, '') 
         }

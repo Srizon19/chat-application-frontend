@@ -17,7 +17,8 @@ import axios from 'axios';
 import ScrollableChat from '../ScrollableChat';
 import io from 'socket.io-client'
 
-const ENDPOINT = import.meta.env.SERVER_URL;
+
+const ENDPOINT = import.meta.env.VITE_API_URL;
 var socket, selectedChatCompare;
 
 const SingleChat = ({ fetchAgain, setFetchAgain }) => {
@@ -25,7 +26,7 @@ const SingleChat = ({ fetchAgain, setFetchAgain }) => {
   const [loading, setLoading] = useState(false);
   const [newMessage, setNewMessage] = useState('');
   const [socketConnected, setSocketConnected] = useState(false);
-  
+
 
   const { user, selectedChat, setSelectedChat } = ChatState();
   const toast = useToast();
